@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Remove .php extension
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# Redirect /index to /
+RewriteRule ^index$ / [R=301,L]
+RewriteRule ^index\.php$ / [R=301,L]
+
+# Set default index page
+DirectoryIndex index.php
